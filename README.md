@@ -11,7 +11,7 @@ Exact-optimal SWAP routing of the 40 IBM Eagle instances of the QUBIKOS benchmar
 | 15 | 10 | 150 | 150 | 344x | 198x |
 | 20 | 10 | 200 | 200 | 315x | 169x |
 
-All 40 routed circuits are in `routed/eagle/` and each was accepted by `src/check_routed.py`, a replay checker that uses neither the router nor Qiskit nor rustworkx. Per-instance numbers and times (0.2 s to 17.1 s on one core, median 0.9 s): `results/RESULTS.md`. Baseline columns are mean ratios on the same files with Qiskit 2.6.3 (level-0 preset with sabre layout and routing, seed 0; and `SabreLayout(layout_trials=200, swap_trials=200, max_iterations=4)`). The ML-SABRE paper (arXiv:2505.24169) reports 33.76x on this set.
+Each of the 40 routed circuits was accepted by `src/check_routed.py`, a replay checker that uses neither the router nor Qiskit nor rustworkx. Per-instance numbers and times (0.2 s to 17.1 s on one core, median 0.9 s): `results/RESULTS.md`. Baseline columns are mean ratios on the same files with Qiskit 2.6.3 (level-0 preset with sabre layout and routing, seed 0; and `SabreLayout(layout_trials=200, swap_trials=200, max_iterations=4)`). The ML-SABRE paper (arXiv:2505.24169) reports 33.76x on this set.
 
 ## Idea
 
@@ -45,7 +45,7 @@ git clone https://github.com/UCLA-VAST/qubikos ../qubikos
 
 - `src/segroute2.py`: the lifted router (`class Lifted`); `src/segroute.py`: parsing, segmentation, fallback transition search, QASM writer.
 - `src/check_routed.py`: independent checker. Usage: `python3 -I src/check_routed.py original.qasm routed.qasm coupling.txt`.
-- `routed/eagle/*.qasm`: the 40 routed circuits (physical qubits, explicit `swap` gates, initial layout in a header comment).
+- Routed circuits are not distributed, because the QUBIKOS repository states no licence; `reproduce.sh` regenerates all 40 into `out/` from a QUBIKOS checkout and checks each one.
 - `results/`: per-instance table, raw router and checker output, baseline outputs.
 
 MIT license.
