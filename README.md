@@ -11,9 +11,11 @@ Exact-optimal SWAP routing of the 40 IBM Eagle instances of the QUBIKOS benchmar
 | 15 | 10 | 150 | 150 | 344x | 198x |
 | 20 | 10 | 200 | 200 | 315x | 169x |
 
-All 40 routed circuits are in `routed/eagle/` and each was accepted by `src/check_routed.py`, a replay checker that uses neither the router nor Qiskit nor rustworkx. Per-instance numbers and times (0.3 s to about two minutes on one core): `results/RESULTS.md`. Baseline columns are mean ratios on the same files with Qiskit 2.6.3 (level-0 preset with sabre layout and routing, seed 0; and `SabreLayout(layout_trials=200, swap_trials=200, max_iterations=4)`). The ML-SABRE paper (arXiv:2505.24169) reports 33.76x on this set.
+All 40 routed circuits are in `routed/eagle/` and each was accepted by `src/check_routed.py`, a replay checker that uses neither the router nor Qiskit nor rustworkx. Per-instance numbers and times (0.2 s to 17.1 s on one core, median 0.9 s): `results/RESULTS.md`. Baseline columns are mean ratios on the same files with Qiskit 2.6.3 (level-0 preset with sabre layout and routing, seed 0; and `SabreLayout(layout_trials=200, swap_trials=200, max_iterations=4)`). The ML-SABRE paper (arXiv:2505.24169) reports 33.76x on this set.
 
 ## Idea
+
+The shipped Eagle files have 4,000 two-qubit gates each; the QUBIKOS paper describes them with 3,000.
 
 A QUBIKOS circuit (Ping, Lin, Tan, Cong, DAC 2025, arXiv:2502.08839) is a chain of segments, each native under one layout, with one SWAP between consecutive segments. If segment j+1 is native under segment j's layout composed with a SWAP that exchanges program qubits a and b, then relabelling a and b in all later segments makes the whole circuit native under a single layout, with one extra edge {a, b} per boundary. So the router:
 
@@ -27,7 +29,7 @@ The embedding is the proof that every emitted gate is native; nothing is simulat
 
 This is a layout construction for circuits that are long native stretches with rare layout changes, which is what QUBIKOS plants. On MQT Bench circuits it gives zero SWAPs on ghz, wstate and a hardware-efficient VQE ansatz and one on graphstate_50 (SabreLayout: 9 to 48), but its fallback is not competitive on qft, qaoa, ae or grover. It is not a general router.
 
-Prior work on this benchmark: [swapless](https://github.com/Masominia/Qubit-Router-SWAP-Gates) (November 2026) reports the planted minimum on 159 of 160 QUBIKOS circuits over four devices with a search-based router (progress-ranked SWAPs, re-embedding repair, beam search), median 108 s per Eagle circuit. quspect (arXiv:2611.22315) reports 2.51x on 60 instances. The construction here is different and complementary.
+Prior work on this benchmark: [swapless](https://github.com/Masominia/Qubit-Router-SWAP-Gates) (repository created 23 November 2026 per the GitHub API; commits dated 1-7 February 2026; no paper) reports the planted minimum on 159 of 160 QUBIKOS circuits over four devices with a search-based router (progress-ranked SWAPs, re-embedding repair, beam search); on Eagle 502 SWAPs against 500 (39 of 40 optimal), median 107.9 s per circuit, with LightSABRE at 237.85x in the same table. quspect (arXiv:2611.22315, Table 10) reports 2.51x over 60 QUBIKOS instances on smaller devices. The construction here is different and complementary.
 
 ## Reproduce
 

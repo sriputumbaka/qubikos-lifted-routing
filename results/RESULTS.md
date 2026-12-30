@@ -1,6 +1,6 @@
 # Results: lifted embedding on the 40 shipped IBM Eagle QUBIKOS instances
 
-Date: 2026-12-30. Machine: one Mac, one core per instance, four instances in parallel. Qiskit 2.6.3, rustworkx 0.18.1, Python 3.14. Inputs: github.com/UCLA-VAST/qubikos, examples/Eagle (commit of 2025-04-30), 127 qubits, 4,000 cx each, planted optimum 5/10/15/20.
+Date: 29 December 2026. Machine: one Mac, one core per instance, four instances in parallel. Qiskit 2.6.3, rustworkx 0.18.1, Python 3.14. Inputs: github.com/UCLA-VAST/qubikos, examples/Eagle at commit 1653de2fe773f36a9af12b81ad642c8fdd0464dd (2025-04-29), 127 qubits, 4,000 cx each, planted optimum 5/10/15/20. The QUBIKOS paper describes the Eagle circuits with 3,000 two-qubit gates; the shipped files have 4,000.
 
 Every "ours" count was confirmed by check_routed.py, an independent plain-Python replay (every gate on a coupler; original cx sequence reproduced exactly; SWAPs only permute). "LightSabre 1 trial" = preset pass manager level 0, layout and routing sabre, seed 0. "SabreLayout 200 trials" = SabreLayout(layout_trials=200, swap_trials=200, max_iterations=4, seed 0). ML-SABRE could not be run locally (package install blocked); its paper reports 33.76x on Eagle averaged over these 40 instances (arXiv:2505.24169, Fig. 7b).
 

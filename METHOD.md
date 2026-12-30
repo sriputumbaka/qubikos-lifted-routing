@@ -1,10 +1,10 @@
 # Lifted embedding for QUBIKOS-style routing
 
-Date: 2026-12-30. Status: working prototype, results on the 40 shipped IBM Eagle instances in RESULTS.md.
+Date: 29 December 2026. Status: working prototype, results on the 40 shipped IBM Eagle instances in RESULTS.md.
 
 ## The observation
 
-A QUBIKOS circuit (Ping, Lin, Tan, Cong, DAC 2025, arXiv:2502.08839) is a chain of k+1 segments. Within a segment every two-qubit gate is native under one fixed layout; between segments exactly one SWAP on a coupler changes the layout. The 4,000-gate Eagle instances touch only 147 to 172 distinct qubit pairs against 142 couplers, so the whole circuit is almost a subgraph of the chip. SABRE-type routers never see this: they score single SWAPs by distance.
+A QUBIKOS circuit (Ping, Lin, Tan, Cong, DAC 2025, arXiv:2502.08839) is a chain of k+1 segments. Within a segment every two-qubit gate is native under one fixed layout; between segments exactly one SWAP on a coupler changes the layout. The 4,000-gate Eagle instances touch only 145 to 182 distinct qubit pairs (over the 40 files) against 142 couplers, so the whole circuit is almost a subgraph of the chip. SABRE-type routers never see this: they score single SWAPs by distance.
 
 ## The construction
 
@@ -23,7 +23,7 @@ check_routed.py is independent of the router and of Qiskit and rustworkx. It rea
 
 - It is built for circuits that are long native stretches with rare layout changes. On MQT Bench circuits it gives zero SWAPs on ghz, wstate and a hardware-efficient VQE ansatz (SabreLayout: 9 to 15) and one SWAP on graphstate_50 (SabreLayout 48), but on qft, qaoa, ae and grover the fallback is not competitive and currently crashes. A production router would use lifting as a layout stage in front of SABRE, not instead of it.
 - It does not prove optimality for circuits whose planted count is unknown.
-- Prior art: github.com/Masominia/Qubit-Router-SWAP-Gates ("swapless", public 2026-11-23, MIT, no paper) reports the planted minimum on 159 of 160 QUBIKOS circuits over all four devices using progress-ranked SWAPs, VF2 re-embedding repair and beam search, with a median of 108 s per Eagle circuit. quspect (arXiv:2611.22315) reports 2.51x on 60 instances. The lifting construction here is different (one static embedding found by relabelling, no beam search) and runs in seconds to about two minutes per Eagle circuit on one core.
+- Prior art: github.com/Masominia/Qubit-Router-SWAP-Gates ("swapless", MIT, no paper; repository created 23 November 2026 per the GitHub API, commits dated 1-7 February 2026) reports the planted minimum on 159 of 160 QUBIKOS circuits over all four devices (Eagle: 502 SWAPs against 500, 39 of 40 optimal, median 107.9 s, LightSABRE 237.85x in its table) using progress-ranked SWAPs, VF2 re-embedding repair and beam search. quspect (arXiv:2611.22315, Table 10) reports 2.51x over 60 QUBIKOS instances on smaller devices. The lifting construction here is different (one static embedding found by relabelling, no beam search) and runs in 0.2 s to 17.1 s per Eagle circuit on one core (median 0.9 s).
 
 ## Files
 
