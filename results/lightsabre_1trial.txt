@@ -1,0 +1,44 @@
+k=5 i=0 swaps=4271 ratio=854.2 time=0.1s
+k=5 i=1 swaps=3618 ratio=723.6 time=0.1s
+k=5 i=2 swaps=2747 ratio=549.4 time=0.0s
+k=5 i=3 swaps=2571 ratio=514.2 time=0.0s
+k=5 i=4 swaps=3313 ratio=662.6 time=0.1s
+k=5 i=5 swaps=3760 ratio=752.0 time=0.1s
+k=5 i=6 swaps=2529 ratio=505.8 time=0.0s
+k=5 i=7 swaps=3842 ratio=768.4 time=0.1s
+k=5 i=8 swaps=3728 ratio=745.6 time=0.1s
+k=5 i=9 swaps=2605 ratio=521.0 time=0.0s
+k=5 MEAN ratio=659.68
+k=10 i=0 swaps=4568 ratio=456.8 time=0.1s
+k=10 i=1 swaps=4589 ratio=458.9 time=0.1s
+k=10 i=2 swaps=4735 ratio=473.5 time=0.1s
+k=10 i=3 swaps=4293 ratio=429.3 time=0.1s
+k=10 i=4 swaps=4820 ratio=482.0 time=0.1s
+k=10 i=5 swaps=4062 ratio=406.2 time=0.1s
+k=10 i=6 swaps=4143 ratio=414.3 time=0.1s
+k=10 i=7 swaps=4538 ratio=453.8 time=0.1s
+k=10 i=8 swaps=5108 ratio=510.8 time=0.1s
+k=10 i=9 swaps=4997 ratio=499.7 time=0.1s
+k=10 MEAN ratio=458.53
+k=15 i=0 swaps=5933 ratio=395.5 time=0.1s
+k=15 i=1 swaps=4452 ratio=296.8 time=0.1s
+k=15 i=2 swaps=3236 ratio=215.7 time=0.1s
+k=15 i=3 swaps=5092 ratio=339.5 time=0.1s
+k=15 i=4 swaps=5652 ratio=376.8 time=0.1s
+k=15 i=5 swaps=5680 ratio=378.7 time=0.1s
+k=15 i=6 swaps=4799 ratio=319.9 time=0.1s
+k=15 i=7 swaps=6171 ratio=411.4 time=0.1s
+k=15 i=8 swaps=5150 ratio=343.3 time=0.1s
+k=15 i=9 swaps=5424 ratio=361.6 time=0.1s
+k=15 MEAN ratio=343.93
+k=20 i=0 swaps=6558 ratio=327.9 time=0.1s
+k=20 i=1 swaps=6214 ratio=310.7 time=0.1s
+k=20 i=2 swaps=6645 ratio=332.2 time=0.1s
+k=20 i=3 swaps=6902 ratio=345.1 time=0.1s
+k=20 i=4 swaps=5680 ratio=284.0 time=0.1s
+k=20 i=5 swaps=6532 ratio=326.6 time=0.1s
+k=20 i=6 swaps=5494 ratio=274.7 time=0.1s
+k=20 i=7 swaps=6373 ratio=318.6 time=0.1s
+k=20 i=8 swaps=5800 ratio=290.0 time=0.1s
+k=20 i=9 swaps=6775 ratio=338.8 time=0.1s
+k=20 MEAN ratio=314.87
