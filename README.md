@@ -27,7 +27,7 @@ The embedding is the proof that every emitted gate is native; nothing is simulat
 
 ## Limits
 
-This is a layout construction for circuits that are long native stretches with rare layout changes, which is what QUBIKOS plants. On MQT Bench circuits it gives zero SWAPs on ghz, wstate and a hardware-efficient VQE ansatz and one on graphstate_50 (SabreLayout: 9 to 48), but its fallback is not competitive on qft, qaoa, ae or grover. It is not a general router.
+This is a layout construction for circuits that are long native stretches with rare layout changes, which is what QUBIKOS plants. On MQT Bench circuits it gives zero SWAPs on ghz, wstate and a hardware-efficient VQE ansatz and one on graphstate_50 (SabreLayout: 9 to 48), but on the other seven (ae, dj, grover, qaoa, qft, qftentangled, qpeexact) the fallback exits with an error and produces no routing. It is not a general router.
 
 Prior work on this benchmark: [swapless](https://github.com/Masominia/Qubit-Router-SWAP-Gates) (repository created 23 November 2026 per the GitHub API; commits dated 1-7 February 2026; no paper) reports the planted minimum on 159 of 160 QUBIKOS circuits over four devices with a search-based router (progress-ranked SWAPs, re-embedding repair, beam search); on Eagle 502 SWAPs against 500 (39 of 40 optimal), median 107.9 s per circuit, with LightSABRE at 237.85x in the same table. quspect (arXiv:2611.22315, Table 10) reports 2.51x over 60 QUBIKOS instances on smaller devices. The construction here is different and complementary.
 
